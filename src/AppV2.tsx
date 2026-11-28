@@ -30,7 +30,7 @@ function AppV2() {
     availableWeeks,
     selectWeek,
     selectBlock,
-  } = useProgram(2);
+  } = useProgram();
 
   const trainingDays = activeWeek.days;
 
