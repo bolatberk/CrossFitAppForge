@@ -19,9 +19,8 @@ function getLatestWeekNumber(
   );
 }
 
-export function useProgram(
-  initialBlock = 1
-) {
+export function useProgram() {
+  const initialBlock = Math.max(...trainingProgram.map(week => week.block));
   const [activeBlockNumber, setActiveBlockNumber] =
     useState(initialBlock);
 
