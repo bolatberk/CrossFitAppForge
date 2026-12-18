@@ -32,7 +32,15 @@ function isMetric(item: string) {
 }
 
 function isExerciseHeading(item: string, itemIndex: number) {
-  return itemIndex === 0 || /^[A-Z]\)/.test(item.trim());
+  const value = item.trim();
+  return itemIndex === 0 || /^[A-Z][.)]\s+\S/.test(value);
+}
+
+function renderWorkoutItem(item: string) {
+  const label = item.match(/^(\s*(?:Focus|Score|Teknik hedefler?|Teknik kriterler|Teknik odak|Pacing|Pacing Strategy|Performance Target|Hareket standartları|Uygulama kuralları|Kaydedilecek veriler)\s*:)(.*)$/iu);
+  if (label) return <><strong>{label[1]}</strong>{label[2]}</>;
+  if (/^(?:Focus|Score|Teknik hedefler?|Teknik kriterler|Teknik odak|Pacing|Pacing Strategy|Performance Target)$/iu.test(item.trim())) return <strong>{item}</strong>;
+  return item;
 }
 
 function WorkoutDetailV2({
@@ -98,7 +106,7 @@ function WorkoutDetailV2({
 
               <div className="v2-section-items">
                 {content.map((item, itemIndex) => (
-                  <div key={`${section.id}-${itemIndex}`} className={isExerciseHeading(item, itemIndex) ? 'primary-item' : ''}>{item}</div>
+                  <div key={`${section.id}-${itemIndex}`} className={isExerciseHeading(item, itemIndex) ? 'primary-item' : ''}>{isExerciseHeading(item, itemIndex) ? <strong>{item}</strong> : renderWorkoutItem(item)}</div>
                 ))}
               </div>
 
